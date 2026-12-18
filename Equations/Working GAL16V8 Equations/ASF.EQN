@@ -1,0 +1,25 @@
+; IIx PAL, reused as ASF in FHMMU project
+chip ASF GAL16V8
+
+CLK=1 AS=2 LA14=3 LA15=4 LA16=5 LA17=6 FC2=7 FC1=8 FC0=9 GND=10 BGACK=11
+BERR=12 LA18=13 LA19=14 LOW=15 MID=16 HIGH=17 RW=18 PAS=19 VCC=20
+
+;added C16M to pin 1
+;added LA14 to LA17 on 2 to 6
+;added BERR to 12
+;added LA18, LA19 to 13 and 14
+;added LOW, MID, High to 15,16,17
+;added RW to 18
+
+equations
+
+;/BERR := /AS * /RW * /LOW * /MID * /HIGH * /LA19 * /LA18 * /LA17 * /LA16 * /LA15 * /LA14
+;BERR.oe = BERR
+;Honestly why does the HMMU need to generate BERR? Leaving for now
+
+/PAS = /AS * /FC0
+    + /AS * /FC1
+    + /AS * /FC2
+
+PAS.oe = BGACK
+;not the same as the schematic, but the same as used in the IIcx, IIx and the SE/30 - assuming okay

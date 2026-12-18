@@ -1,0 +1,80 @@
+EQN2JED - Boolean Equations to JEDEC file assembler (Version V101)
+Copyright (c) National Semiconductor Corporation 1990-1993
+
+Log file for maphigh5.eqn
+Device: 16V8
+
+Pin   Label               Type
+---   -----               ----
+1     LA31                pos,com input
+2     LA30                pos,com input
+3     LA29                pos,com input
+4     LA28                pos,com input
+5     i5                  unused
+6     LA23                pos,com input
+7     LA22                pos,com input
+8     LA21                pos,com input
+9     LA20                pos,com input
+10    GND                 ground pin
+11    FC3                 pos,com input
+12    PA20                pos,trst,com output
+13    PA31                pos,trst,com feedback
+14    PA30                pos,trst,com output
+15    PA29                pos,trst,com output
+16    PA28                neg,trst,com feedback
+17    PA23                pos,trst,com output
+18    PA22                pos,trst,com output
+19    PA21                pos,trst,com output
+20    VCC                 power pin
+
+EQN2JED - Boolean Equations to JEDEC file assembler (Version V101)
+Copyright (c) National Semiconductor Corporation 1990-1993
+
+Device Utilization:
+
+No of dedicated inputs used               :  9/10 (90.0%)
+No of dedicated outputs used              :  2/2  (100.0%)
+No of feedbacks used as dedicated outputs :  4/6  (66.7%)
+No of feedbacks used                      :  2/6  (33.3%)
+
+		------------------------------------------
+		Pin   Label                 Terms Usage
+		------------------------------------------
+		19    PA21.oe               1/1   (100.0%)
+		19    PA21                  2/7   (28.6%)
+		18    PA22.oe               1/1   (100.0%)
+		18    PA22                  2/7   (28.6%)
+		17    PA23.oe               1/1   (100.0%)
+		17    PA23                  2/7   (28.6%)
+		16    PA28.oe               1/1   (100.0%)
+		16    PA28                  3/7   (42.9%)
+		15    PA29.oe               1/1   (100.0%)
+		15    PA29                  2/7   (28.6%)
+		14    PA30.oe               1/1   (100.0%)
+		14    PA30                  2/7   (28.6%)
+		13    PA31.oe               1/1   (100.0%)
+		13    PA31                  3/7   (42.9%)
+		12    PA20.oe               1/1   (100.0%)
+		12    PA20                  2/7   (28.6%)
+		------------------------------------------
+		Total Terms                26/64  (40.6%)
+		------------------------------------------
+
+EQN2JED - Boolean Equations to JEDEC file assembler (Version V101)
+Copyright (c) National Semiconductor Corporation 1990-1993
+
+                            Chip diagram (DIP)
+
+                             ._____    _____.
+                             |     \__/     |
+                        LA31 |  1        20 | VCC
+                        LA30 |  2        19 | PA21
+                        LA29 |  3        18 | PA22
+                        LA28 |  4        17 | PA23
+                          i5 |  5        16 | PA28
+                        LA23 |  6        15 | PA29
+                        LA22 |  7        14 | PA30
+                        LA21 |  8        13 | PA31
+                        LA20 |  9        12 | PA20
+                         GND | 10        11 | FC3
+                             |______________|

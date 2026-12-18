@@ -1,0 +1,109 @@
+
+
+LOW
+LA27=1 LA26=2 LA25=3 LA24=4 LA23=5 LA22=6 LA21=7 LA20=8 PA31=9 GND=10 FC3=11
+PA27=12 PA26=13 PA25=14 PA24=15 PA23=16 PA22=17 BGACK=18 MID=19 VCC=20
+;added BGACK to pin 18
+;moved PA23, PA22 to 16 and 17 respectively
+;added MID to pin 19
+
+
+/PA22 = /(FC3 * LA22)
+	* /(/FC3 * LA22 * /LA23)
+	
+PA22.oe = BGACK
+
+/PA23 = /(FC3 * LA23)
+PA23.oe = BGACK
+
+/PA24 = /(FC3 * LA24)
+	* /(/FC3 * LA23 * /LA22 * /LA21 * LA20)
+	* /(/FC3 * LA23 * /LA22 * LA21 * LA20)
+	* /(/FC3 * LA23 * LA22 * /LA21 * LA20)
+	
+PA24.oe = BGACK
+
+/PA25 = /(FC3 * LA25)
+	* /(/FC3 * LA23  */LA22 * LA21)
+	* /(/FC3 * LA23 * LA22 * LA21 * /LA20)
+	
+PA25.oe = BGACK
+
+/PA26 = /(FC3 * LA26)
+	* /(/FC3 * LA23  *LA22 * /LA21)
+	* /(/FC3 * LA23 * LA22 * LA21 * /LA20)
+PA26.oe = BGACK
+
+MID = LA24 + LA25 + LA26 + LA27
+
+HIGH 
+LA31=1 LA30=2 LA29=3 LA28=4 BGACK=5 LA23=6 LA22=7 LA21=8 LA20=9 GND=10 FC3=11
+PA31=13 PA30=14 PA29=15 PA28=16 LOW=17 HIGH=18 PA21=19 PA20=12 VCC=20
+
+;pin 5, add BGACK 
+;removed PA23, PA22 from 17 and 18 - needs to be cut 
+;added LOW and HIGH at 17 and 18 respectively
+
+
+/PA20 = /(FC3 * LA20)
+	* /(/FC3 * /LA23 * /LA20)
+PA20.oe = BGACK
+
+/PA21 = /(FC3 * LA21)
+	* /(/FC3 * /LA23 * LA21)
+	
+PA21.oe = BGACK
+
+/PA28 =  /(FC3 * LA28)
+	* /(/FC3 * LA23 * LA22 * LA21)
+	* /(/FC3 * LA23 * LA22 * /LA21 * LA20)
+	* /(/FC3 * LA23  *LA22 * /LA21)
+	* /(/FC3 * LA23  */LA22 * LA21)
+PA28.oe = BGACK
+
+/PA29  =  /(FC3 * LA29)
+	* /(/FC3 * LA23 * LA22 * LA21 * /LA20)
+	* /(/FC3 * LA23 * LA22 * LA21 * /LA20)
+	* /(/FC3 * LA23  *LA22 * /LA21)
+	* /(/FC3 * LA23  */LA22 * LA21)
+PA29.oe = BGACK
+
+/PA30 = /(FC3 * LA30)
+	* /(/FC3 * LA23)
+PA30.oe = BGACK	
+
+/PA31 = /(FC3 * LA31)
+	* /(/FC3 * LA23 * LA22 * LA21 * /LA20)
+	* /(/FC3 * LA23 * /LA22 * /LA21 * LA20)
+	* /(/FC3 * LA23 * LA22 * /LA21)
+	* /(/FC3 * LA23 * /LA22 * LA21)
+PA31.oe = BGACK	
+
+LOW = LA20 + LA21 + LA22 + LA23
+
+HIGH = LA28 + LA29 + LA30 + LA31
+
+
+
+ASF
+
+C16M=1 AS=2 LA14=3 LA15=4 LA16=5 LA17=6 FC2=7 FC1=8 FC0=9 GND=10 BGACK=11
+BERR=12 LA18=13 LA19=14 LOW=15 MID=16 HIGH=17 RW=18 PAS=19 VCC=20
+
+;added C16M to pin 1
+;added LA14 to LA17 on 2 to 6
+;added BERR to 12
+;added LA18, LA19 to 13 and 14
+;added LOW, MID, High to 15,16,17
+;added RW to 18
+
+BERR := AS + FS + RW + LOW + MID + HIGH + LA19 + LA18 + LA17 + LA16 + LA15 + LA14
+BERR.oe = BERR
+
+/PAS = /AS * /FC0
+    + /AS * /FC1
+    + /AS * /FC2
+
+;not the same as the schematic, but the same as used in the IIcx, IIx and the SE/30 - surely it's okay??
+
+PAS.oe = BGACK

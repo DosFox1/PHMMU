@@ -1,0 +1,32 @@
+; First stab at the map low PAL. Turns out it makes more sense to only map the middle bit of PA27 - PA24.
+; needs to be rewritten for a PAL16L8, eventually.  
+; third attempt, cleaned up and FC3 is the right way around now 
+
+chip MAPLOW GAL16V8
+LA27=1 LA26=2 LA25=3 LA24=4 LA23=5 LA22=6 LA21=7 LA20=8 PA31=9 GND=10 FC3=11
+PA27=12 PA26=13 PA25=14 PA24=15 o16=16 o17=17 CASE9=18 o19=19 VCC=20
+
+equations
+
+CASE9 = LA23 * /LA22 * /LA21 * LA20
+
+PA27 = PA31 * LA23 * /FC3
+	 + LA27 * FC3
+	
+	
+;checked PA27, good
+
+PA26 = PA31 * LA22 * /FC3
+	 + LA26 * FC3
+	 
+;PA26, checked good
+	 
+PA25 = PA31 * LA21 * /FC3
+	 + LA25 * FC3
+	 
+;PA25 checked and I think it's good???	
+	 
+PA24 = PA31 * LA20 * /FC3
+	 + LA24 * FC3
+	 
+;PA24 checked and appears good - so what was  CASE9 about???

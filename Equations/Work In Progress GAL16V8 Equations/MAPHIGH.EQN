@@ -1,0 +1,50 @@
+; "proper" implementation of the MAPHIGH PAL from the HMMU schematics. 
+chip MAPHIGH GAL16V8
+
+LA31=1 LA30=2 LA29=3 LA28=4 BGACK=5 LA23=6 LA22=7 LA21=8 LA20=9 GND=10 FC3=11
+PA31=13 PA30=14 PA29=15 PA28=16 PA23=17 PA22=18 PA21=19 PA20=12 VCC=20
+
+;pin 5, add BGACK 
+;fixed error with PA20, PA28, PA29, PA31
+
+equations 
+
+PA20 = FC3 * LA20
+	+ /FC3 * /LA23 * LA20 ;91
+PA20.oe = BGACK
+
+PA21 = FC3 * LA21
+	+ /FC3 * /LA23 * LA21 ;90
+PA21.oe = BGACK
+
+PA22 = FC3 * LA22
+	+ /FC3 * /LA23 * LA22
+PA22.oe = BGACK
+
+PA23 = FC3 * LA23
+PA23.oe = BGACK
+
+PA28 = FC3 * LA28
+	+ /FC3 * LA23 * LA22 * LA21 ;86
+	+ /FC3 * LA23 * /LA22 * /LA21 * LA20 ;83
+	+ /FC3 * LA23 * LA22 * /LA21 ;82
+	+ /FC3 * LA23 * /LA22 * LA21 ;81
+PA28.oe = BGACK
+
+PA29  =  FC3 * LA29
+	+ /FC3 * LA23 * LA22 * LA21 * /LA20 ;84
+	+ /FC3 * LA23 * /LA22 * /LA21 * LA20 ;83
+	+ /FC3 * LA23 * LA22 * /LA21 ;82
+	+ /FC3 * LA23  */LA22 * LA21 ;81
+PA29.oe = BGACK
+
+PA30 = FC3 * LA30 
+	+ /FC3 * LA23 ;85
+PA30.oe = BGACK	
+
+PA31 = FC3 * LA31
+	+ /FC3 * LA23 * LA22 * LA21 * /LA20 ;84
+	+ /FC3 * LA23 * /LA22 * /LA21 * LA20 ;83
+	+ /FC3 * LA23 * LA22 * /LA21 ;82
+	+ /FC3 * LA23 * /LA22 * LA21 ;81
+PA31.oe = BGACK	

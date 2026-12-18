@@ -1,0 +1,37 @@
+; Second-ish stab. I think I got the equations right??
+;third stab - FC3 is inverted!
+;fourth stab. wtf was P28 doing inverted and OR'd with FC3??
+;fifth stab. Turns out PA28 is meant to be inverted, I just F'ed up the equation
+;technically 6th
+chip MAPHIGH GAL16V8
+
+LA31=1 LA30=2 LA29=3 LA28=4 i5=5 LA23=6 LA22=7 LA21=8 LA20=9 GND=10 FC3=11
+PA31=13 PA30=14 PA29=15 PA28=16 PA23=17 PA22=18 PA21=19 PA20=12 VCC=20
+
+equations
+
+PA31 = LA20 * LA21 * LA22 * LA23 * /FC3
+	 + /PA28 * /FC3
+	 + LA31 * FC3
+
+PA30 = LA23 * /FC3
+	 + LA30 * FC3
+
+PA29 = PA31 * /FC3
+	 + LA29 * FC3
+
+/PA28 = LA22 * LA21 * LA20 * /FC3
+	 + /LA22 * /LA21 * /LA20 * /FC3
+	 + /LA28 * FC3
+
+PA23 = /LA31 * LA23 * /FC3
+	 + LA23 * FC3
+
+PA22 = /LA31 * LA22 * /FC3
+	 + LA22 * FC3
+
+PA21 = /LA31 * LA21 * /FC3
+ 	 + LA21 * FC3 
+
+PA20 = /LA31 * LA20 * /FC3
+	 + LA20 * FC3

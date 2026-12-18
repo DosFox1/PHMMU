@@ -1,0 +1,25 @@
+
+
+/o19 = /i2 * /i9
+    + /i2 * /i8
+    + /i2 * /i7
+o19.oe = /i11
+
+o19 is the single output, which is supposedly the !PAS signal.
+i2 is !AS (address strobe), i7, i8 and i9 are FC2, FC1 and FC0 respectively, and i11 is !BGACK.
+
+o19 = !PAS
+i2 = !AS
+i7 = FC2
+i8 = FC1
+i9 = FC0
+i11 = !BGACK
+
+FC3 is PB6 from VIA2??
+
+
+o12 = FC3 * PA28
+
+o13 = LA23 * LA22 * LA21 * LA20 * FC3 + LA31 * /FC3
+
+PA31 = /o12 * o13 + o12 * /o13

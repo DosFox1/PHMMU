@@ -1,0 +1,70 @@
+
+Actual schematic:
+
+/PA20 = /(FC3 * LA20)
+	* /(/FC3 * /LA23 * /LA20)
+PA20.oe = BGACK
+
+/PA21 = /(FC3 * LA21)
+	* /(/FC3 * /LA23 * LA21)
+	
+PA21.oe = BGACK
+
+/PA22 = /(FC3 * LA22)
+	* /(/FC3 * LA22 * /LA23)
+	
+PA22.oe = BGACK
+
+/PA23 = /(FC3 * LA23)
+PA23.oe = BGACK
+
+
+/PA24 = /(FC3 * LA24)
+	* /(/FC3 * LA23 * /LA22 * /LA21 * LA20)
+	* /(/FC3 * LA23 * /LA22 * LA21 * LA20)
+	* /(/FC3 * LA23 * LA22 * /LA21 * LA20)
+	
+PA24.oe = BGACK
+
+/PA25 = /(FC3 * LA25)
+	* /(/FC3 * LA23  */LA22 * LA21)
+	* /(/FC3 * LA23 * LA22 * LA21 * /LA20)
+	
+PA25.oe = BGACK
+
+/PA26 = /(FC3 * LA26)
+	* /(/FC3 * LA23  *LA22 * /LA21)
+	* /(/FC3 * LA23 * LA22 * LA21 * /LA20)
+PA26.oe = BGACK
+
+/PA27 =  /(FC3 * LA27)
+	* /(/FC3 * LA23  */LA22 * LA21)
+	* /(/FC3 * LA23  *LA22 * /LA21)
+	* /(/FC3 * LA23 * LA22 * LA21 * /LA20)
+	* /(/FC3 * LA23 * LA22 * /LA21 * LA20)
+PA27.oe = BGACK
+
+/PA28 =  /(FC3 * LA28)
+	* /(/FC3 * LA23 * LA22 * LA21)
+	* /(/FC3 * LA23 * LA22 * /LA21 * LA20)
+	* /(/FC3 * LA23  *LA22 * /LA21)
+	* /(/FC3 * LA23  */LA22 * LA21)
+PA28.oe = BGACK
+
+/PA29  =  /(FC3 * LA29)
+	* /(/FC3 * LA23 * LA22 * LA21 * /LA20)
+	* /(/FC3 * LA23 * LA22 * LA21 * /LA20)
+	* /(/FC3 * LA23  *LA22 * /LA21)
+	* /(/FC3 * LA23  */LA22 * LA21)
+PA29.oe = BGACK
+
+/PA30 = /(FC3 * LA30)
+	* /(/FC3 * LA23)
+PA30.oe = BGACK	
+
+/PA31 = /(FC3 * LA31)
+	* /(/FC3 * LA23 * LA22 * LA21 * /LA20)
+	* /(/FC3 * LA23 * /LA22 * /LA21 * LA20)
+	* /(/FC3 * LA23  *LA22 * /LA21)
+	* /(/FC3 * LA23  */LA22 * LA21)
+PA31.oe = BGACK	

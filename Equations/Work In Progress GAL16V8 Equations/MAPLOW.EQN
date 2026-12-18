@@ -1,0 +1,41 @@
+;"proper" implementation of the MAPLOW PAL from the HMMU schematics. Bodges to VDEV1 board implemented
+chip MAPLOW GAL16V8
+
+LA27=1 LA26=2 LA25=3 LA24=4 LA23=5 LA22=6 LA21=7 LA20=8 LA30=9 GND=10 FC3=11
+PA27=12 PA26=13 PA25=14 PA24=15 LA28=16 LA29=17 BGACK=18 MID=19 VCC=20
+
+;added BGACK to pin 18
+;moved PA23, PA22 to 16 and 17 respectively
+;added MID to pin 19
+;my love-hate relationship with Demorgan continues
+;fixed error with PA27
+;cut PA31 at pin 9, solder to LA30
+;LA28, LA29 soldered - MID soldered to ASF
+
+equations
+
+PA24 = FC3 * LA24
+	+ /FC3 * LA23 * /LA22 * /LA21 * LA20 ;83
+	+ /FC3 * LA23 * /LA22 * LA21 * LA20  ;87
+	+ /FC3 * LA23 * LA22 * /LA21 * LA20  ;88
+PA24.oe = BGACK
+
+PA25 = FC3 * LA25
+	+ /FC3 * LA23 * /LA22 * LA21 ;81
+	+ /FC3 * LA23 * LA22 * LA21 * /LA20 ;84	
+PA25.oe = BGACK
+
+PA26 = FC3 * LA26
+	+ /FC3 * LA23 * LA22 * /LA21 ;82
+	+ /FC3 * LA23 * LA22 * LA21 * /LA20 ;84
+PA26.oe = BGACK
+
+PA27 = FC3 * LA27
+	+ /FC3 * LA23 * /LA22 * LA21 ;81
+	+ /FC3 * LA23 * LA22 * /LA21 ;82
+	+ /FC3 * LA23 * /LA22 * /LA21 * LA20 ;83
+	+ /FC3 * LA23 * LA22 * LA21 * /LA20 ;84
+PA27.oe = BGACK
+
+/MID = /LA20 * /LA21 * /LA22 * /LA23 * /LA24 * /LA25 * /LA26 * /LA27 * /LA28 * /LA29 * /LA30 * /FC3
+;lowmid is always high, unless a BERR occurs

@@ -1,0 +1,45 @@
+;"proper" implementation of the MAPLOW PAL from the HMMU schematics. Bodges to VDEV1 board expected. 
+chip MAPLOW GAL16V8
+
+LA27=1 LA26=2 LA25=3 LA24=4 LA23=5 LA22=6 LA21=7 LA20=8 PA31=9 GND=10 FC3=11
+PA27=12 PA26=13 PA25=14 PA24=15 PA23=16 PA22=17 BGACK=18 MID=19 VCC=20
+
+;added BGACK to pin 18
+;moved PA23, PA22 to 16 and 17 respectively
+;added MID to pin 19
+;my love-hate relationship with Demorgan continues
+;fixed error with PA27
+
+equations
+
+PA22 = FC3 * LA22
+	+ /FC3 * /LA23 * LA22 ;89
+PA22.oe = BGACK
+
+PA23 = FC3 * LA23
+PA23.oe = BGACK
+
+PA24 = FC3 * LA24
+	+ /FC3 * LA23 * /LA22 * /LA21 * LA20 ;83
+	+ /FC3 * LA23 * /LA22 * LA21 * LA20  ;87
+	+ /FC3 * LA23 * LA22 * /LA21 * LA20  ;88
+PA24.oe = BGACK
+
+PA25 = FC3 * LA25
+	+ /FC3 * LA23 * /LA22 * LA21 ;81
+	+ /FC3 * LA23 * LA22 * LA21 * /LA20 ;84	
+PA25.oe = BGACK
+
+PA26 = FC3 * LA26
+	+ /FC3 * LA23 * LA22 * /LA21 ;82
+	+ /FC3 * LA23 * LA22 * LA21 * /LA20 ;84
+PA26.oe = BGACK
+
+PA27 = FC3 * LA27
+	+ /FC3 * LA23 * /LA22 * LA21 ;81
+	+ /FC3 * LA23 * LA22 * /LA21 ;82
+	+ /FC3 * LA23 * /LA22 * /LA21 * LA20 ;83
+	+ /FC3 * LA23 * LA22 * LA21 * /LA20 ;84
+PA27.oe = BGACK
+
+MID = LA24 + LA25 + LA26 + LA27

@@ -1,0 +1,277 @@
+EQN2JED - Boolean Equations to JEDEC file assembler (Version V101)
+Copyright (c) National Semiconductor Corporation 1990-1993
+
+Log file for MAPLOW.txt
+Device: 16V8
+
+Pin   Label               Type
+---   -----               ----
+1     LA20                pos,com input
+2     LA21                pos,com input
+3     LA22                pos,com input
+4     LA23                pos,com input
+5     PA28                pos,com input
+6     LA31                pos,com input
+7     FC3                 pos,com input
+8     i8                  unused
+9     i9                  unused
+10    GND                 ground pin
+11    i11                 unused
+12    o12                 pos,com feedback
+13    o13                 pos,com feedback
+14    o14                 unused
+15    PA20                pos,com output
+16    PA21                pos,com output
+17    PA22                pos,com output
+18    PA23                pos,com output
+19    PA31                pos,com output
+20    VCC                 power pin
+
+EQN2JED - Boolean Equations to JEDEC file assembler (Version V101)
+Copyright (c) National Semiconductor Corporation 1990-1993
+
+Device Utilization:
+
+No of dedicated inputs used               :  7/10 (70.0%)
+No of dedicated outputs used              :  2/2  (100.0%)
+No of feedbacks used as dedicated outputs :  3/6  (50.0%)
+No of feedbacks used                      :  2/6  (33.3%)
+
+		------------------------------------------
+		Pin   Label                 Terms Usage
+		------------------------------------------
+		19    PA31                  2/8   (25.0%)
+		18    PA23                  2/8   (25.0%)
+		17    PA22                  2/8   (25.0%)
+		16    PA21                  2/8   (25.0%)
+		15    PA20                  2/8   (25.0%)
+		13    o13                   2/8   (25.0%)
+		12    o12                   1/8   (12.5%)
+		------------------------------------------
+		Total Terms                13/64  (20.3%)
+		------------------------------------------
+
+EQN2JED - Boolean Equations to JEDEC file assembler (Version V101)
+Copyright (c) National Semiconductor Corporation 1990-1993
+
+                            Chip diagram (DIP)
+
+                             ._____    _____.
+                             |     \__/     |
+                        LA20 |  1        20 | VCC
+                        LA21 |  2        19 | PA31
+                        LA22 |  3        18 | PA23
+                        LA23 |  4        17 | PA22
+                        PA28 |  5        16 | PA21
+                        LA31 |  6        15 | PA20
+                         FC3 |  7        14 | o14
+                          i8 |  8        13 | o13
+                          i9 |  9        12 | o12
+                         GND | 10        11 | i11
+                             |______________|
+EQN2JED - Boolean Equations to JEDEC file assembler (Version V101)
+Copyright (c) National Semiconductor Corporation 1990-1993
+
+Log file for MAPLOW.txt
+Device: 16V8
+
+Pin   Label               Type
+---   -----               ----
+1     LA27                pos,com input
+2     LA26                pos,com input
+3     LA25                pos,com input
+4     LA24                pos,com input
+5     LA23                pos,com input
+6     LA22                pos,com input
+7     LA21                pos,com input
+8     LA20                pos,com input
+9     PA31                pos,com input
+10    GND                 ground pin
+11    FC3                 pos,com input
+12    PA27                pos,com output
+13    PA26                pos,com output
+14    PA25                pos,com output
+15    PA24                pos,com output
+16    o16                 unused
+17    o17                 unused
+18    o18                 unused
+19    CASE9               pos,com feedback
+20    VCC                 power pin
+
+EQN2JED - Boolean Equations to JEDEC file assembler (Version V101)
+Copyright (c) National Semiconductor Corporation 1990-1993
+
+Device Utilization:
+
+No of dedicated inputs used               : 10/10 (100.0%)
+No of dedicated outputs used              :  2/2  (100.0%)
+No of feedbacks used as dedicated outputs :  2/6  (33.3%)
+No of feedbacks used                      :  1/6  (16.7%)
+
+		------------------------------------------
+		Pin   Label                 Terms Usage
+		------------------------------------------
+		19    CASE9                 1/8   (12.5%)
+		15    PA24                  2/8   (25.0%)
+		14    PA25                  3/8   (37.5%)
+		13    PA26                  2/8   (25.0%)
+		12    PA27                  2/8   (25.0%)
+		------------------------------------------
+		Total Terms                10/64  (15.6%)
+		------------------------------------------
+
+EQN2JED - Boolean Equations to JEDEC file assembler (Version V101)
+Copyright (c) National Semiconductor Corporation 1990-1993
+
+                            Chip diagram (DIP)
+
+                             ._____    _____.
+                             |     \__/     |
+                        LA27 |  1        20 | VCC
+                        LA26 |  2        19 | CASE9
+                        LA25 |  3        18 | o18
+                        LA24 |  4        17 | o17
+                        LA23 |  5        16 | o16
+                        LA22 |  6        15 | PA24
+                        LA21 |  7        14 | PA25
+                        LA20 |  8        13 | PA26
+                        PA31 |  9        12 | PA27
+                         GND | 10        11 | FC3
+                             |______________|
+EQN2JED - Boolean Equations to JEDEC file assembler (Version V101)
+Copyright (c) National Semiconductor Corporation 1990-1993
+
+Log file for maplow.txt
+Device: 16V8
+
+Pin   Label               Type
+---   -----               ----
+1     LA27                pos,com input
+2     LA26                pos,com input
+3     LA25                pos,com input
+4     LA24                pos,com input
+5     LA23                pos,com input
+6     LA22                pos,com input
+7     LA21                pos,com input
+8     LA20                pos,com input
+9     PA31                pos,com input
+10    GND                 ground pin
+11    FC3                 pos,com input
+12    PA27                pos,com output
+13    PA26                pos,com output
+14    PA25                pos,com output
+15    PA24                pos,com output
+16    o16                 unused
+17    o17                 unused
+18    CASE9               pos,com feedback
+19    o19                 unused
+20    VCC                 power pin
+
+EQN2JED - Boolean Equations to JEDEC file assembler (Version V101)
+Copyright (c) National Semiconductor Corporation 1990-1993
+
+Device Utilization:
+
+No of dedicated inputs used               : 10/10 (100.0%)
+No of dedicated outputs used              :  2/2  (100.0%)
+No of feedbacks used as dedicated outputs :  2/6  (33.3%)
+No of feedbacks used                      :  1/6  (16.7%)
+
+		------------------------------------------
+		Pin   Label                 Terms Usage
+		------------------------------------------
+		18    CASE9                 1/8   (12.5%)
+		15    PA24                  2/8   (25.0%)
+		14    PA25                  3/8   (37.5%)
+		13    PA26                  2/8   (25.0%)
+		12    PA27                  2/8   (25.0%)
+		------------------------------------------
+		Total Terms                10/64  (15.6%)
+		------------------------------------------
+
+EQN2JED - Boolean Equations to JEDEC file assembler (Version V101)
+Copyright (c) National Semiconductor Corporation 1990-1993
+
+                            Chip diagram (DIP)
+
+                             ._____    _____.
+                             |     \__/     |
+                        LA27 |  1        20 | VCC
+                        LA26 |  2        19 | o19
+                        LA25 |  3        18 | CASE9
+                        LA24 |  4        17 | o17
+                        LA23 |  5        16 | o16
+                        LA22 |  6        15 | PA24
+                        LA21 |  7        14 | PA25
+                        LA20 |  8        13 | PA26
+                        PA31 |  9        12 | PA27
+                         GND | 10        11 | FC3
+                             |______________|
+EQN2JED - Boolean Equations to JEDEC file assembler (Version V101)
+Copyright (c) National Semiconductor Corporation 1990-1993
+
+Log file for MAPLOW.eqn
+Device: 16V8
+
+Pin   Label               Type
+---   -----               ----
+1     LA27                pos,com input
+2     LA26                pos,com input
+3     LA25                pos,com input
+4     LA24                pos,com input
+5     LA23                pos,com input
+6     LA22                pos,com input
+7     LA21                pos,com input
+8     LA20                pos,com input
+9     PA31                pos,com input
+10    GND                 ground pin
+11    FC3                 pos,com input
+12    PA27                pos,com output
+13    PA26                pos,com output
+14    PA25                pos,com output
+15    PA24                pos,com output
+16    o16                 unused
+17    o17                 unused
+18    CASE9               pos,com output
+19    o19                 unused
+20    VCC                 power pin
+
+EQN2JED - Boolean Equations to JEDEC file assembler (Version V101)
+Copyright (c) National Semiconductor Corporation 1990-1993
+
+Device Utilization:
+
+No of dedicated inputs used               : 10/10 (100.0%)
+No of dedicated outputs used              :  2/2  (100.0%)
+No of feedbacks used as dedicated outputs :  3/6  (50.0%)
+
+		------------------------------------------
+		Pin   Label                 Terms Usage
+		------------------------------------------
+		18    CASE9                 1/8   (12.5%)
+		15    PA24                  2/8   (25.0%)
+		14    PA25                  2/8   (25.0%)
+		13    PA26                  2/8   (25.0%)
+		12    PA27                  2/8   (25.0%)
+		------------------------------------------
+		Total Terms                 9/64  (14.1%)
+		------------------------------------------
+
+EQN2JED - Boolean Equations to JEDEC file assembler (Version V101)
+Copyright (c) National Semiconductor Corporation 1990-1993
+
+                            Chip diagram (DIP)
+
+                             ._____    _____.
+                             |     \__/     |
+                        LA27 |  1        20 | VCC
+                        LA26 |  2        19 | o19
+                        LA25 |  3        18 | CASE9
+                        LA24 |  4        17 | o17
+                        LA23 |  5        16 | o16
+                        LA22 |  6        15 | PA24
+                        LA21 |  7        14 | PA25
+                        LA20 |  8        13 | PA26
+                        PA31 |  9        12 | PA27
+                         GND | 10        11 | FC3
+                             |______________|
